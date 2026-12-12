@@ -1,0 +1,17 @@
+from database import ambil
+from tampilan import header, input_password, jeda
+
+
+def login():
+    header("Login")
+    for percobaan in range(1, 4):
+        username = input("Username: ").strip()
+        password = input_password("Password: ")
+        hasil = ambil("SELECT peran FROM pengguna WHERE username = %s AND password = %s",
+                      (username, password))
+        if len(hasil) > 0:
+            return hasil[0][0]
+        print(f"Username atau password salah ({percobaan} / 3)")
+    print("Percobaan login habis.")
+    jeda()
+    return ""
