@@ -4,7 +4,7 @@ HOST = "localhost"
 PORT = 5432
 NAMA_DB = "CafeCycle"
 USER = "postgres"
-PASSWORD = "anjaybasda"
+PASSWORD = "*****[custom]"
 
 
 def sambung():
